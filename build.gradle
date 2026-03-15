@@ -1,0 +1,50 @@
+plugins {
+    id 'java'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+allprojects {
+    apply plugin: 'java'
+    apply plugin: 'io.spring.dependency-management'
+
+    repositories {
+        mavenCentral()
+    }
+
+    java {
+        toolchain {
+            languageVersion = JavaLanguageVersion.of(21)
+        }
+    }
+}
+
+subprojects {
+    ext {
+        dockerHubName = "clatto"
+
+        lombokVersion = '1.18.42'
+        mysqlDriverVersion = '8.0.33'
+        flywayVersion = '11.14.1'
+        protobufVersion = '4.32.0'
+        grpcVersion = '1.75.0'
+        springVaultVersion = '4.3.0'
+        springOpenApiVersion = '2.8.13'
+        springSecurityTestVersion = '6.5.5'
+        springGrpcVersion = '3.1.0.RELEASE'
+        springGraphqlDateTimeVersion = '6.0.0'
+        jakartaJaxbVersion = '4.0.2'
+
+        dockerImage = System.getProperty("os.arch") == "aarch64" || System.getProperty("os.arch") == "arm64"
+                ? "arm64v8/eclipse-temurin:21-jdk"
+                : "eclipse-temurin:21-jdk"
+        dockerArch = System.getProperty("os.arch") == "aarch64" || System.getProperty("os.arch") == "arm64"
+                ? "arm64"
+                : "amd64"
+    }
+
+    dependencyManagement {
+        imports {
+            mavenBom "org.springframework.boot:spring-boot-dependencies:3.5.8"
+        }
+    }
+}
