@@ -74,6 +74,8 @@ spring:
     show-sql: false
     generate-ddl: true
     open-in-view: false
+  kafka:
+    bootstrap-servers: 'localhost:9092'
 
 grpc:
   client:
@@ -92,3 +94,36 @@ rangiffler-front:
   base-uri: 'http://localhost:3001'
 rangiffler-auth:
   base-uri: 'http://localhost:9000'
+
+---
+spring:
+  config:
+    activate:
+      on-profile: 'docker'
+  datasource:
+    url: 'jdbc:mysql://rangiffler-all-db:3306/rangiffler-auth?serverTimezone=UTC&createDatabaseIfNotExist=true'
+    username: root
+    password: secret
+  kafka:
+    bootstrap-servers: 'kafka:9092'
+  security:
+    oauth2:
+      authorizationserver:
+        client:
+          oidc-client:
+            registration:
+              redirect-uris:
+                - "http://frontend.rangiffler.dc/authorized"
+              post-logout-redirect-uris:
+                - "http://frontend.rangiffler.dc/logout"
+
+grpc:
+  client:
+    userdataClient:
+      address: 'static://rangiffler-userdata:8096'
+      negotiationType: PLAINTEXT
+
+rangiffler-front:
+  base-uri: 'http://frontend.rangiffler.dc'
+rangiffler-auth:
+  base-uri: 'http://auth.rangiffler.dc:9000'

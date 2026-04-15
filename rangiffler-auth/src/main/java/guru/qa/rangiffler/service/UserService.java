@@ -6,6 +6,10 @@ import guru.qa.rangiffler.data.UserEntity;
 import guru.qa.rangiffler.data.repository.UserRepository;
 import guru.qa.rangiffler.grpc.CreateUserRequest;
 import guru.qa.rangiffler.grpc.RangifflerUserdataServiceGrpc;
+import guru.qa.rangiffler.model.UserJson;
+import org.springframework.kafka.core.KafkaTemplate;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import jakarta.annotation.Nonnull;
 import net.devh.boot.grpc.client.inject.GrpcClient;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,14 +23,20 @@ public class UserService {
   private final UserRepository userRepository;
   private final PasswordEncoder passwordEncoder;
 
+  private static final Logger LOG = LoggerFactory.getLogger(UserService.class);
+
+  private final KafkaTemplate<String, UserJson> kafkaTemplate;
+
   @GrpcClient("userdataClient")
   private RangifflerUserdataServiceGrpc.RangifflerUserdataServiceBlockingStub userdataStub;
 
   @Autowired
   public UserService(UserRepository userRepository,
-                     PasswordEncoder passwordEncoder) {
+                     PasswordEncoder passwordEncoder,
+                     KafkaTemplate<String, UserJson> kafkaTemplate) {
     this.userRepository = userRepository;
     this.passwordEncoder = passwordEncoder;
+    this.kafkaTemplate = kafkaTemplate;
   }
 
   @Transactional
@@ -41,17 +51,17 @@ public class UserService {
 
     AuthorityEntity readAuthorityEntity = new AuthorityEntity();
     readAuthorityEntity.setAuthority(Authority.read);
+
     AuthorityEntity writeAuthorityEntity = new AuthorityEntity();
     writeAuthorityEntity.setAuthority(Authority.write);
 
     userEntity.addAuthorities(readAuthorityEntity, writeAuthorityEntity);
 
-    String registeredUsername = userRepository.save(userEntity).getUsername();
+    String savedUser = userRepository.save(userEntity).getUsername();
 
-    userdataStub.createUser(CreateUserRequest.newBuilder()
-            .setUsername(registeredUsername)
-            .build());
+    kafkaTemplate.send("users", new UserJson(savedUser));
+    LOG.info("### Kafka topic [users] sent message: {}", savedUser);
 
-    return registeredUsername;
+    return savedUser;
   }
 }

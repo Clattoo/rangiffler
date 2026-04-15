@@ -28,6 +28,8 @@ dependencies {
 
     annotationProcessor "org.projectlombok:lombok:${project.ext.lombokVersion}"
     compileOnly "org.projectlombok:lombok:${project.ext.lombokVersion}"
+
+    implementation "org.springframework.kafka:spring-kafka:${project.ext.springKafkaVersion}"
 }
 
 jib {

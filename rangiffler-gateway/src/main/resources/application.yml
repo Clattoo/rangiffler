@@ -53,16 +53,22 @@ spring:
     oauth2:
       resourceserver:
         jwt:
-          issuer-uri: 'http://rangiffler-auth:9000'
+          issuer-uri: 'http://auth.rangiffler.dc:9000'
 
 grpc:
   client:
     geoClient:
-      address: 'static://rangiffler-geo:8092'
+      address: 'static://geo.rangiffler.dc:8092'
       negotiationType: PLAINTEXT
     photoClient:
-      address: 'static://rangiffler-photo:8094'
+      address: 'static://photo.rangiffler.dc:8094'
       negotiationType: PLAINTEXT
     userdataClient:
-      address: 'static://rangiffler-userdata:8096'
+      address: 'static://userdata.rangiffler.dc:8096'
       negotiationType: PLAINTEXT
+
+rangiffler-front:
+  base-uri: 'http://frontend.rangiffler.dc'
+
+rangiffler-gateway:
+  base-uri: 'http://gateway.rangiffler.dc:8080'

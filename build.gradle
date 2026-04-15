@@ -33,6 +33,7 @@ subprojects {
         springGrpcVersion = '3.1.0.RELEASE'
         springGraphqlDateTimeVersion = '6.0.0'
         jakartaJaxbVersion = '4.0.2'
+        springKafkaVersion = '3.3.10'
 
         dockerImage = System.getProperty("os.arch") == "aarch64" || System.getProperty("os.arch") == "arm64"
                 ? "arm64v8/eclipse-temurin:21-jdk"

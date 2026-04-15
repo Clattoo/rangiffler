@@ -1,0 +1,15 @@
+mutation Friendship($input: FriendshipInput!) {
+    friendship(input: $input) {
+        id
+        username
+        firstname
+        surname
+        avatar
+        friendStatus
+        location {
+            code
+            name
+            flag
+        }
+    }
+}

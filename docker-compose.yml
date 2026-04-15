@@ -1,0 +1,189 @@
+services:
+  rangiffler-all-db:
+    container_name: rangiffler-all-db
+    image: mysql:8.4.7
+    environment:
+      CREATE_DATABASES: rangiffler-auth,rangiffler-geo,rangiffler-photo,rangiffler-userdata
+      MYSQL_ROOT_PASSWORD: secret
+    volumes:
+      - ./mysql/script:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p$$MYSQL_ROOT_PASSWORD"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+    ports:
+      - "3306:3306"
+    command:
+      - --max_connections=100
+    networks:
+      - rangiffler-network
+
+  zookeeper:
+    container_name: zookeeper
+    image: confluentinc/cp-zookeeper:7.3.2
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+    ports:
+      - "2181:2181"
+    networks:
+      - rangiffler-network
+
+  kafka:
+    container_name: kafka
+    image: confluentinc/cp-kafka:7.3.2
+    depends_on:
+      zookeeper:
+        condition: service_started
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+    ports:
+      - "9092:9092"
+    networks:
+      - rangiffler-network
+
+  rangiffler-auth:
+    container_name: auth.rangiffler.dc
+    hostname: auth.rangiffler.dc
+    image: ${PREFIX}/rangiffler-auth-docker:latest
+    ports:
+      - "9000:9000"
+    environment:
+      JAVA_TOOL_OPTIONS: -XX:InitialHeapSize=512m -XX:MaxHeapSize=768m
+      LOG_PATH: /logs/rangiffler-auth/app.log
+    volumes:
+      - ./logs/rangiffler-auth:/logs/rangiffler-auth
+    healthcheck:
+      test: "wget --spider http://localhost:9000/actuator/health || exit 1"
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: always
+    depends_on:
+      rangiffler-all-db:
+        condition: service_healthy
+      rangiffler-userdata:
+        condition: service_started
+      kafka:
+        condition: service_started
+    networks:
+      - rangiffler-network
+
+  rangiffler-gateway:
+    container_name: gateway.rangiffler.dc
+    hostname: gateway.rangiffler.dc
+    image: ${PREFIX}/rangiffler-gateway-docker:latest
+    ports:
+      - "8080:8080"
+    environment:
+      JAVA_TOOL_OPTIONS: -XX:InitialHeapSize=384m -XX:MaxHeapSize=512m
+      LOG_PATH: /logs/rangiffler-gateway/app.log
+    volumes:
+      - ./logs/rangiffler-gateway:/logs/rangiffler-gateway
+    healthcheck:
+      test: "wget --spider http://localhost:8080/actuator/health || exit 1"
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: always
+    depends_on:
+      rangiffler-auth:
+        condition: service_healthy
+      rangiffler-geo:
+        condition: service_started
+      rangiffler-photo:
+        condition: service_started
+      rangiffler-userdata:
+        condition: service_started
+    networks:
+      - rangiffler-network
+
+  rangiffler-userdata:
+    container_name: userdata.rangiffler.dc
+    hostname: userdata.rangiffler.dc
+    image: ${PREFIX}/rangiffler-userdata-docker:latest
+    ports:
+      - "8095:8095"
+      - "8096:8096"
+    environment:
+      JAVA_TOOL_OPTIONS: -XX:InitialHeapSize=384m -XX:MaxHeapSize=512m
+      LOG_PATH: /logs/rangiffler-userdata/app.log
+    volumes:
+      - ./logs/rangiffler-userdata:/logs/rangiffler-userdata
+    restart: always
+    depends_on:
+      rangiffler-all-db:
+        condition: service_healthy
+      kafka:
+        condition: service_started
+    networks:
+      - rangiffler-network
+
+  rangiffler-geo:
+    container_name: geo.rangiffler.dc
+    hostname: geo.rangiffler.dc
+    image: ${PREFIX}/rangiffler-geo-docker:latest
+    ports:
+      - "8091:8091"
+      - "8092:8092"
+    environment:
+      JAVA_TOOL_OPTIONS: -XX:InitialHeapSize=384m -XX:MaxHeapSize=512m
+      LOG_PATH: /logs/rangiffler-geo/app.log
+    volumes:
+      - ./logs/rangiffler-geo:/logs/rangiffler-geo
+    restart: always
+    depends_on:
+      rangiffler-all-db:
+        condition: service_healthy
+    networks:
+      - rangiffler-network
+
+  rangiffler-photo:
+    container_name: photo.rangiffler.dc
+    hostname: photo.rangiffler.dc
+    image: ${PREFIX}/rangiffler-photo-docker:latest
+    ports:
+      - "8093:8093"
+      - "8094:8094"
+    environment:
+      JAVA_TOOL_OPTIONS: -XX:InitialHeapSize=384m -XX:MaxHeapSize=512m
+      LOG_PATH: /logs/rangiffler-photo/app.log
+    volumes:
+      - ./logs/rangiffler-photo:/logs/rangiffler-photo
+    restart: always
+    depends_on:
+      rangiffler-all-db:
+        condition: service_healthy
+    networks:
+      - rangiffler-network
+
+  rangiffler-front:
+    container_name: frontend.rangiffler.dc
+    hostname: frontend.rangiffler.dc
+    image: ${PREFIX}/rangiffler-gql-client-docker:latest
+    build:
+      context: ./rangiffler-gql-client
+      dockerfile: ./Dockerfile
+      args:
+        NPM_COMMAND: build:docker
+    ports:
+      - "80:80"
+    depends_on:
+      rangiffler-gateway:
+        condition: service_started
+    networks:
+      - rangiffler-network
+
+networks:
+  rangiffler-network:
+    name: rangiffler-network
+    driver: bridge

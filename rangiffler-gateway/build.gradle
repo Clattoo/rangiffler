@@ -42,7 +42,7 @@ jib {
         ]
         creationTime = 'USE_CURRENT_TIMESTAMP'
         labels = [
-                'maintainer': 'diploma',
+                'maintainer': 'Maxim Shlemin @mentiza',
                 'version'   : "${project.version}".toString()
         ]
     }

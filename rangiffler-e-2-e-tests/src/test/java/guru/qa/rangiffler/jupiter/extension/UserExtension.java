@@ -48,7 +48,7 @@ public class UserExtension implements BeforeEachCallback, AfterEachCallback, Par
                     });
 
                     final List<TestPhoto> photos = Arrays.stream(userAnno.photos()).map(photoAnno -> userClient.createPhoto(TestPhoto.from(photoAnno, user.getId(), user.getUsername()))).toList();
-                    final TestData testData = new TestData(DEFAULT_PASSWORD, incomeInvitations, outcomeInvitations, friends, photos);
+                    final TestData testData = new TestData(DEFAULT_PASSWORD, friends, photos);
                     setUser(user.addTestData(testData));
                 });
     }

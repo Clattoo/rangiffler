@@ -40,6 +40,7 @@ public class SecurityConfigLocal {
                                 "/v3/api-docs/**",
                                 "/graphiql/**"
                         ).permitAll()
+                        .requestMatchers(HttpMethod.OPTIONS, "/graphql").permitAll()
                         .requestMatchers(HttpMethod.POST, "/graphql").permitAll()
                         .anyRequest().authenticated()
                 )

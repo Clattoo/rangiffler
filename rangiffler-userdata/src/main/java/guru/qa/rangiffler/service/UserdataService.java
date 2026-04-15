@@ -9,10 +9,16 @@ import guru.qa.rangiffler.data.repository.UserRepository;
 import guru.qa.rangiffler.grpc.ConnectionType;
 import guru.qa.rangiffler.grpc.FriendStatus;
 import guru.qa.rangiffler.grpc.FriendshipAction;
+import guru.qa.rangiffler.model.UserJson;
 import jakarta.persistence.EntityNotFoundException;
+import org.apache.kafka.clients.consumer.ConsumerRecord;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Slice;
+import org.springframework.kafka.annotation.KafkaListener;
+import org.springframework.messaging.handler.annotation.Payload;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,6 +27,9 @@ import java.util.*;
 
 @Service
 public class UserdataService {
+
+    private static final Logger log = LoggerFactory.getLogger(UserdataService.class);
+    private static final String DEFAULT_COUNTRY_CODE = "ru";
 
     private final UserRepository userRepository;
     private final FriendshipRepository friendshipRepository;
@@ -38,8 +47,32 @@ public class UserdataService {
                 .orElseGet(() -> {
                     UserEntity user = new UserEntity();
                     user.setUsername(username);
+                    user.setCountryCode(DEFAULT_COUNTRY_CODE);
                     return userRepository.save(user);
                 });
+    }
+
+    @Transactional
+    @KafkaListener(topics = "users", groupId = "userdata")
+    public void listener(@Payload UserJson user, ConsumerRecord<String, UserJson> consumerRecord) {
+        userRepository.findByUsername(user.username())
+                .ifPresentOrElse(
+                        existingUser -> log.info(
+                                "### User already exists in DB, kafka event will be skipped: {}",
+                                consumerRecord
+                        ),
+                        () -> {
+                            log.info("### Kafka consumer record: {}", consumerRecord);
+
+                            UserEntity createdUser = createUser(user.username());
+
+                            log.info(
+                                    "### User '{}' successfully saved to database with id: {}",
+                                    user.username(),
+                                    createdUser.getId()
+                            );
+                        }
+                );
     }
 
     @Transactional(readOnly = true)
