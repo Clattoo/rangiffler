@@ -1,0 +1,36 @@
+query Feed($withFriends: Boolean!, $page: Int, $size: Int) {
+  feed(withFriends: $withFriends) {
+    username
+    withFriends
+    photos(page: $page, size: $size) {
+      edges {
+        node {
+          id
+          src
+          description
+          isOwner
+          creationDate
+          country {
+            code
+            name
+            flag
+          }
+          likes {
+            total
+          }
+        }
+      }
+      pageInfo {
+        hasPreviousPage
+        hasNextPage
+      }
+    }
+    stat {
+      count
+      country {
+        code
+        name
+      }
+    }
+  }
+}

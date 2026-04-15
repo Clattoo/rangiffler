@@ -15,40 +15,54 @@ spring:
       resourceserver:
         jwt:
           issuer-uri: 'http://localhost:9000'
-  datasource:
-    url: 'jdbc:mysql://localhost:3306/rangiffler-gateway?serverTimezone=UTC&createDatabaseIfNotExist=true'
-    hikari:
-      connection-timeout: 20000
-      minimum-idle: 10
-      maximum-pool-size: 30
-      idle-timeout: 10000
-      max-lifetime: 1000
-      auto-commit: true
-    username: root
-    password: secret
-  flyway:
-    enabled: true
-    baseline-on-migrate: true
-    baseline-version: 0
-    schemas: rangiffler-gateway
-    locations: classpath:db/migration/rangiffler-gateway
-  jpa:
-    hibernate:
-      ddl-auto: none
-    properties:
-      hibernate:
-        jdbc:
-          lob:
-            non_contextual_creation: true
-    database-platform: org.hibernate.dialect.MySQL8Dialect
-    show-sql: false
-    generate-ddl: true
-    open-in-view: false
+  cloud:
+    compatibility-verifier:
+      enabled: false
 
 logging:
+  file:
+    path: ./logs/rangiffler-gateway
   level:
     root: INFO
-    org.springframework.web: DEBUG
+    org.springframework.web: INFO
+    org.springframework.graphql: INFO
 
 rangiffler-front:
   base-uri: 'http://localhost:3001'
+
+rangiffler-gateway:
+  base-uri: 'http://localhost:8080'
+
+grpc:
+  client:
+    geoClient:
+      address: 'static://127.0.0.1:8092'
+      negotiationType: PLAINTEXT
+    photoClient:
+      address: 'static://127.0.0.1:8094'
+      negotiationType: PLAINTEXT
+    userdataClient:
+      address: 'static://127.0.0.1:8096'
+      negotiationType: PLAINTEXT
+---
+spring:
+  config:
+    activate:
+      on-profile: 'docker'
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: 'http://rangiffler-auth:9000'
+
+grpc:
+  client:
+    geoClient:
+      address: 'static://rangiffler-geo:8092'
+      negotiationType: PLAINTEXT
+    photoClient:
+      address: 'static://rangiffler-photo:8094'
+      negotiationType: PLAINTEXT
+    userdataClient:
+      address: 'static://rangiffler-userdata:8096'
+      negotiationType: PLAINTEXT

@@ -1,6 +1,5 @@
 package guru.qa.rangiffler.service.cors;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.stereotype.Component;
@@ -14,24 +13,22 @@ import java.util.List;
 @ParametersAreNonnullByDefault
 public class CorsCustomizer {
 
-    private final String nifflerFrontUri;
+    private final String rangifflerFrontUri;
 
-    @Autowired
-    public CorsCustomizer(@Value("${niffler-front.base-uri}") String nifflerFrontUri) {
-        this.nifflerFrontUri = nifflerFrontUri;
+    public CorsCustomizer(@Value("${rangiffler-front.base-uri}") String rangifflerFrontUri) {
+        this.rangifflerFrontUri = rangifflerFrontUri;
     }
 
     public void corsCustomizer(HttpSecurity http) throws Exception {
         http.cors(c -> {
-            CorsConfigurationSource source = s -> {
+            CorsConfigurationSource source = request -> {
                 CorsConfiguration cc = new CorsConfiguration();
                 cc.setAllowCredentials(true);
-                cc.setAllowedOrigins(List.of(nifflerFrontUri));
+                cc.setAllowedOrigins(List.of(rangifflerFrontUri));
                 cc.setAllowedHeaders(List.of("*"));
                 cc.setAllowedMethods(List.of("*"));
                 return cc;
             };
-
             c.configurationSource(source);
         });
     }

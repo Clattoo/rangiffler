@@ -1,0 +1,68 @@
+server:
+  port: 8093
+
+grpc:
+  server:
+    port: 8094
+    max-inbound-message-size: 1MB
+
+spring:
+  application:
+    name: rangiffler-photo
+  datasource:
+    hikari:
+      connection-timeout: 20000
+      minimum-idle: 10
+      maximum-pool-size: 30
+      idle-timeout: 10000
+      max-lifetime: 1800000
+      auto-commit: true
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    baseline-version: 0
+    schemas: rangiffler-photo
+    locations: classpath:db/migration/rangiffler-photo
+  jpa:
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        jdbc:
+          lob:
+            non_contextual_creation: true
+    database-platform: org.hibernate.dialect.MySQL8Dialect
+    show-sql: false
+    generate-ddl: true
+    open-in-view: false
+  cloud:
+    compatibility-verifier:
+      enabled: false
+logging:
+  file:
+    path: ./logs/rangiffler-photo
+  level:
+    root: INFO
+    org.springframework.kafka: INFO
+    org.springframework.web: INFO
+    org.springframework.ws: INFO
+    org.springframework.boot.autoconfigure: INFO
+
+---
+spring:
+  config:
+    activate:
+      on-profile: 'local'
+  datasource:
+    url: 'jdbc:mysql://localhost:3306/rangiffler-photo?createDatabaseIfNotExist=true'
+    username: root
+    password: secret
+---
+spring:
+  config:
+    activate:
+      on-profile: 'docker'
+  datasource:
+    url: 'jdbc:mysql://rangiffler-all-db:3306/rangiffler-photo?createDatabaseIfNotExist=true'
+    username: root
+    password: secret

@@ -1,3 +1,8 @@
 rootProject.name = 'rangiffler'
 include 'rangiffler-gateway'
 include 'rangiffler-auth'
+include 'rangiffler-grpc-common'
+include 'rangiffler-e-2-e-tests'
+include 'rangiffler-geo'
+include 'rangiffler-photo'
+include 'rangiffler-userdata'

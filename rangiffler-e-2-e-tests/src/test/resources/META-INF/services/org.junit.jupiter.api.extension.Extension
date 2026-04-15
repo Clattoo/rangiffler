@@ -1,0 +1,4 @@
+guru.qa.rangiffler.jupiter.extension.CookieExtension
+guru.qa.rangiffler.jupiter.extension.DatabaseExtension
+guru.qa.rangiffler.jupiter.extension.TestMethodContextExtension
+guru.qa.rangiffler.jupiter.extension.AllureBackendLogsExtension

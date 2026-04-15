@@ -1,0 +1,91 @@
+syntax = "proto3";
+
+package guru.qa.rangiffler.grpc;
+
+
+option java_multiple_files = true;
+option java_package = "guru.qa.rangiffler.grpc";
+option java_outer_classname = "RangifflerPhotoProto";
+
+service RangifflerPhotoService {
+  rpc GetFeedPhotos(FeedRequest) returns (PhotosPage);
+  rpc GetFeedStats(FeedRequest) returns (StatsResponse);
+  rpc SavePhoto(SavePhotoRequest) returns (PhotoMutationResponse);
+  rpc LikePhoto(LikePhotoRequest) returns (PhotoMutationResponse);
+  rpc DeletePhoto(DeletePhotoRequest) returns (PhotoMutationResponse);
+}
+
+message Like {
+  string user = 1;
+  string username = 2;
+  string creation_date = 3;
+}
+
+message Likes {
+  int32 total = 1;
+  repeated Like likes = 2;
+}
+
+message Photo {
+  string id = 1;
+  string src = 2;
+  string country_code = 3;
+  string description = 4;
+  string creation_date = 5;
+  Likes likes = 6;
+  bool is_owner = 7;
+  string owner_username = 8;
+}
+
+message PhotosPage {
+  repeated Photo photos = 1;
+  bool has_next = 2;
+}
+
+message Stat {
+  int32 count = 1;
+  string country_code = 2;
+}
+
+message StatsResponse {
+  repeated Stat stats = 1;
+}
+
+message PhotoPageRequest {
+  int32 page = 1;
+  int32 size = 2;
+  string search_query = 3;
+}
+
+message FeedRequest {
+  string current_username = 1;
+  bool with_friends = 2;
+  repeated string friend_ids = 3;
+  PhotoPageRequest page = 4;
+}
+
+message SavePhotoRequest {
+  string current_username = 1;
+  string current_user_id = 2;
+  string id = 3;
+  string src = 4;
+  string country_code = 5;
+  string description = 6;
+}
+
+message LikePhotoRequest {
+  string current_username = 1;
+  string current_user_id = 2;
+  string photo_id = 3;
+}
+
+message DeletePhotoRequest {
+  string current_username = 1;
+  string current_user_id = 2;
+  string photo_id = 3;
+}
+
+message PhotoMutationResponse {
+  Photo photo = 1;
+  bool success = 2;
+}

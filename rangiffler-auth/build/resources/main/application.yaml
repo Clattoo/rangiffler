@@ -46,7 +46,7 @@ spring:
               access-token-time-to-live: 1800
               authorization-code-time-to-live: 1800
   datasource:
-    url: 'jdbc:mysql://localhost:3306/rangiffler-auth?serverTimezone=UTC&createDatabaseIfNotExist=true'
+    url: 'jdbc:mysql://localhost:3306/rangiffler-auth?createDatabaseIfNotExist=true'
     hikari:
       connection-timeout: 20000
       minimum-idle: 10
@@ -74,6 +74,12 @@ spring:
     show-sql: false
     generate-ddl: true
     open-in-view: false
+
+grpc:
+  client:
+    userdataClient:
+      address: 'static://127.0.0.1:8096'
+      negotiationType: PLAINTEXT
 
 logging:
   level:

@@ -1,0 +1,104 @@
+syntax = "proto3";
+
+package guru.qa.rangiffler.grpc;
+
+option java_multiple_files = true;
+option java_package = "guru.qa.rangiffler.grpc";
+option java_outer_classname = "RangifflerUserdataProto";
+
+enum FriendStatus {
+  NOT_FRIEND = 0;
+  INVITATION_SENT = 1;
+  INVITATION_RECEIVED = 2;
+  FRIEND = 3;
+}
+
+enum FriendshipAction {
+  ADD = 0;
+  ACCEPT = 1;
+  REJECT = 2;
+  DELETE = 3;
+}
+
+enum ConnectionType {
+  FRIENDS = 0;
+  INCOME = 1;
+  OUTCOME = 2;
+}
+
+message PageRequest {
+  int32 page = 1;
+  int32 size = 2;
+  string search_query = 3;
+}
+
+message User {
+  string id = 1;
+  string username = 2;
+  string firstname = 3;
+  string surname = 4;
+  string avatar = 5;
+  FriendStatus friend_status = 6;
+  string country_code = 7;
+}
+
+message UserResponse {
+  User user = 1;
+}
+
+message UsersPage {
+  repeated User users = 1;
+  bool has_next = 2;
+}
+
+message GetCurrentUserRequest {
+  string current_username = 1;
+}
+
+message SearchUsersRequest {
+  string current_username = 1;
+  PageRequest page = 2;
+}
+
+message UserConnectionsRequest {
+  string current_username = 1;
+  string target_user_id = 2;
+  ConnectionType type = 3;
+  PageRequest page = 4;
+}
+
+message UpdateUserRequest {
+  string current_username = 1;
+  string firstname = 2;
+  string surname = 3;
+  string avatar = 4;
+  string country_code = 5;
+}
+
+message FriendshipActionRequest {
+  string current_username = 1;
+  string user_id = 2;
+  FriendshipAction action = 3;
+}
+
+message FriendIdsRequest {
+  string current_username = 1;
+}
+
+message FriendIdsResponse {
+  repeated string ids = 1;
+}
+
+message CreateUserRequest {
+  string username = 1;
+}
+
+service RangifflerUserdataService {
+  rpc GetCurrentUser(GetCurrentUserRequest) returns (UserResponse);
+  rpc SearchUsers(SearchUsersRequest) returns (UsersPage);
+  rpc GetUserConnections(UserConnectionsRequest) returns (UsersPage);
+  rpc UpdateUser(UpdateUserRequest) returns (UserResponse);
+  rpc FriendshipAction(FriendshipActionRequest) returns (UserResponse);
+  rpc GetFriendIds(FriendIdsRequest) returns (FriendIdsResponse);
+  rpc CreateUser(CreateUserRequest) returns (UserResponse);
+}

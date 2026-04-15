@@ -13,9 +13,9 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.web.SecurityFilterChain;
 
+@Configuration
 @EnableWebSecurity
 @EnableMethodSecurity
-@Configuration
 @Profile({"local", "docker", "staging"})
 public class SecurityConfigLocal {
 
@@ -30,18 +30,21 @@ public class SecurityConfigLocal {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         corsCustomizer.corsCustomizer(http);
 
-        http.csrf(AbstractHttpConfigurer::disable)
-                .authorizeHttpRequests(customizer ->
-                        customizer.requestMatchers(
-                                        "/api/session/current",
-                                        "/actuator/health",
-                                        "/swagger-ui/**",
-                                        "/v3/api-docs/**",
-                                        "/graphiql/**"
-                                ).permitAll()
-                                .requestMatchers(HttpMethod.POST, "/graphql").permitAll()
-                                .anyRequest().authenticated())
+        http
+                .csrf(AbstractHttpConfigurer::disable)
+                .authorizeHttpRequests(auth -> auth
+                        .requestMatchers(
+                                "/api/session/current",
+                                "/actuator/health",
+                                "/swagger-ui/**",
+                                "/v3/api-docs/**",
+                                "/graphiql/**"
+                        ).permitAll()
+                        .requestMatchers(HttpMethod.POST, "/graphql").permitAll()
+                        .anyRequest().authenticated()
+                )
                 .oauth2ResourceServer(oauth2 -> oauth2.jwt(Customizer.withDefaults()));
+
         return http.build();
     }
 }
