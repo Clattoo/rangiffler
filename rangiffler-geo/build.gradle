@@ -20,6 +20,8 @@ dependencies {
     annotationProcessor "org.projectlombok:lombok:${project.ext.lombokVersion}"
     compileOnly "org.projectlombok:lombok:${project.ext.lombokVersion}"
     runtimeOnly "mysql:mysql-connector-java:${project.ext.mysqlDriverVersion}"
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
 }
 
 jib {
@@ -58,4 +60,8 @@ tasks.register('printVersion') {
     doLast {
         println project.version
     }
+}
+
+test {
+    useJUnitPlatform()
 }

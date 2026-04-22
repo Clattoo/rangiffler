@@ -5,6 +5,7 @@
       "145.0": {
         "image": "twilio/selenoid:chrome_stable_145",
         "port": "4444",
+        "path": "/",
         "tmpfs": {
           "/tmp": "size=512m"
         }

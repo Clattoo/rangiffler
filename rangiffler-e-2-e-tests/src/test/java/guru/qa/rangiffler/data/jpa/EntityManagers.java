@@ -12,6 +12,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 @ParametersAreNonnullByDefault
 public class EntityManagers {
+
     private static final Map<String, EntityManagerFactory> emfs = new ConcurrentHashMap<>();
 
     private EntityManagers() {
@@ -21,13 +22,15 @@ public class EntityManagers {
     @SuppressWarnings("resource")
     public static EntityManager em(String jdbcUrl) {
         return new ThreadSafeEntityManager(
-                emfs.computeIfAbsent(
-                        jdbcUrl,
-                        key -> {
-                            DataSources.dataSource(jdbcUrl);
-                            return Persistence.createEntityManagerFactory(jdbcUrl);
-                        }
-                ).createEntityManager()
+                emfs.computeIfAbsent(jdbcUrl, key -> {
+                    DataSources.dataSource(jdbcUrl);
+                    return Persistence.createEntityManagerFactory(dockerPersistenceUnitName(jdbcUrl));
+                }).createEntityManager()
         );
+    }
+
+    @Nonnull
+    private static String dockerPersistenceUnitName(String jdbcUrl) {
+        return jdbcUrl.replace("rangiffler-all-db", "localhost");
     }
 }

@@ -30,6 +30,8 @@ dependencies {
 
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
     testImplementation "org.springframework.security:spring-security-test:${project.ext.springSecurityTestVersion}"
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
 }
 
 jib {
@@ -69,4 +71,8 @@ tasks.register('printVersion') {
     doLast {
         println project.version
     }
+}
+
+test {
+    useJUnitPlatform()
 }

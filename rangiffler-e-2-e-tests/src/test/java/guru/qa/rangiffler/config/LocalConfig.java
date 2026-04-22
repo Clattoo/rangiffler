@@ -79,9 +79,15 @@ enum LocalConfig implements Config {
         return "jdbc:mysql://localhost:3306/rangiffler-photo";
     }
 
-    @NotNull
+    @Nonnull
     @Override
     public String photoGrpcAddress() {
         return "127.0.0.1";
+    }
+
+    @Nonnull
+    @Override
+    public String allureDockerUrl() {
+        return "http://allure:5050/";
     }
 }

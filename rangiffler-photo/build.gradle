@@ -28,6 +28,8 @@ dependencies {
 
     annotationProcessor "org.projectlombok:lombok:${project.ext.lombokVersion}"
     compileOnly "org.projectlombok:lombok:${project.ext.lombokVersion}"
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
 }
 
 jib {
@@ -65,4 +67,8 @@ tasks.register('printVersion') {
     doLast {
         println project.version
     }
+}
+
+test {
+    useJUnitPlatform()
 }

@@ -34,7 +34,7 @@ enum DockerConfig implements Config {
     @Nonnull
     @Override
     public String userdataUrl() {
-        return "http://userdata.rangiffler.dc:8089/";
+        return "http://userdata.rangiffler.dc:8095/";
     }
 
     @Nonnull
@@ -52,7 +52,7 @@ enum DockerConfig implements Config {
     @Nonnull
     @Override
     public String geoUrl() {
-        return "http://geo.rangiffler.dc:8093/";
+        return "http://geo.rangiffler.dc:8091/";
     }
 
     @Nonnull
@@ -70,7 +70,7 @@ enum DockerConfig implements Config {
     @NotNull
     @Override
     public String photoUrl() {
-        return "http://photo.rangiffler.dc:8091/";
+        return "http://photo.rangiffler.dc:8093/";
     }
 
     @Nonnull
@@ -83,5 +83,14 @@ enum DockerConfig implements Config {
     @Override
     public String photoGrpcAddress() {
         return "photo.rangiffler.dc";
+    }
+
+    @Nonnull
+    @Override
+    public String allureDockerUrl() {
+        final String allureDockerApiFromEnv = System.getenv("ALLURE_DOCKER_API");
+        return allureDockerApiFromEnv != null
+                ? allureDockerApiFromEnv
+                : "http://allure:5050/";
     }
 }
