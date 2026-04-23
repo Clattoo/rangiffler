@@ -41,6 +41,7 @@ fi
 
 echo "### Docker compose down ###"
 docker compose down --remove-orphans || true
+docker network rm rangiffler-network >/dev/null 2>&1 || true
 
 docker_containers=$(docker ps -a -q)
 docker_images=$(docker images --format '{{.Repository}}:{{.Tag}}' | grep 'rangiffler' || true)

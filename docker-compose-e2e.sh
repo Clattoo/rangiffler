@@ -123,10 +123,4 @@ docker ps -a
 docker compose -f docker-compose.yml -f docker-compose-tests-local-env.yml run --rm \
   -e TEST_ENV=docker \
   rangiffler-e-2-e-tests \
-  ./gradlew --no-daemon --max-workers=1 \
-  -Dorg.gradle.parallel=false \
-  -Dorg.gradle.jvmargs="-Xmx512m -XX:MaxMetaspaceSize=256m -Dfile.encoding=UTF-8" \
-  -Djunit.jupiter.execution.parallel.enabled=false \
-  -Dtest.env=docker \
-  :rangiffler-e-2-e-tests:test \
-  --tests 'LoginTest'
+  ./gradlew :rangiffler-e-2-e-tests:test -Dtest.env=docker
