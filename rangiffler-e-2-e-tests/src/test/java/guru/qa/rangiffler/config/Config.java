@@ -13,6 +13,8 @@ public interface Config {
                 : LocalConfig.INSTANCE;
     }
 
+    String projectId = "rangiffler-clatto";
+
     @Nonnull
     String frontUrl();
 
@@ -68,4 +70,7 @@ public interface Config {
     default String githubUrl() {
         return "https://api.github.com/";
     }
+
+    @Nonnull
+    String allureDockerUrl();
 }

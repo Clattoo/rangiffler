@@ -9,9 +9,9 @@ services:
       - ./mysql/script:/docker-entrypoint-initdb.d
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p$$MYSQL_ROOT_PASSWORD"]
-      interval: 3s
-      timeout: 3s
-      retries: 10
+      interval: 10s
+      timeout: 5s
+      retries: 20
     ports:
       - "3306:3306"
     command:
@@ -64,9 +64,9 @@ services:
       - ./logs/rangiffler-auth:/logs/rangiffler-auth
     healthcheck:
       test: "wget --spider http://localhost:9000/actuator/health || exit 1"
-      interval: 5s
+      interval: 10s
       timeout: 5s
-      retries: 10
+      retries: 20
     restart: always
     depends_on:
       rangiffler-all-db:
@@ -182,6 +182,31 @@ services:
         condition: service_started
     networks:
       - rangiffler-network
+
+  rangiffler-e-2-e-tests:
+    container_name: rangiffler-e-2-e-tests
+    image: ${PREFIX}/rangiffler-e-2-e-tests-docker:latest
+    build:
+      context: .
+      dockerfile: ./rangiffler-e-2-e-tests/Dockerfile
+    environment:
+      BROWSER: ${BROWSER:-chrome}
+      BROWSER_VERSION: ${BROWSER_VERSION:-}
+      ALLURE_DOCKER_API: ${ALLURE_DOCKER_API:-}
+      ALLURE_PROJECT_ID: ${ALLURE_PROJECT_ID:-default}
+      HEAD_COMMIT_MESSAGE: ${HEAD_COMMIT_MESSAGE:-local build}
+      TZ: Europe/Moscow
+    depends_on:
+      rangiffler-front:
+        condition: service_started
+      selenoid:
+        condition: service_started
+      allure:
+        condition: service_started
+    profiles: ["test"]
+    networks:
+      - rangiffler-network
+
 
 networks:
   rangiffler-network:

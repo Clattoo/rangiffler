@@ -11,6 +11,7 @@ import retrofit2.Converter;
 import retrofit2.Retrofit;
 import retrofit2.converter.jackson.JacksonConverterFactory;
 
+import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import javax.annotation.ParametersAreNonnullByDefault;
 import java.net.CookieManager;
@@ -26,6 +27,10 @@ public abstract class RestClient {
 
     public RestClient(String baseUrl) {
         this(baseUrl, JacksonConverterFactory.create(), false, null);
+    }
+
+    public RestClient(String baseUrl, HttpLoggingInterceptor.Level level) {
+        this(baseUrl, false, JacksonConverterFactory.create(), level);
     }
 
     public RestClient(String baseUrl, boolean followRedirect) {
@@ -48,12 +53,13 @@ public abstract class RestClient {
                         )
                 );
 
-                if (interceptors != null) {
-                    for (Interceptor interceptor : interceptors) {
-                        builder.addNetworkInterceptor(interceptor);
-                    }
-                }
-                builder.addNetworkInterceptor(new HttpLoggingInterceptor().setLevel(HttpLoggingInterceptor.Level.BASIC));
+        if (interceptors != null) {
+            for (Interceptor interceptor : interceptors) {
+                builder.addNetworkInterceptor(interceptor);
+            }
+        }
+
+        builder.addNetworkInterceptor(new HttpLoggingInterceptor().setLevel(HttpLoggingInterceptor.Level.BASIC));
         builder.addNetworkInterceptor(new AllureOkHttp3()
                 .setRequestTemplate("http-request.ftl")
                 .setResponseTemplate("http-response.ftl"));
@@ -66,7 +72,11 @@ public abstract class RestClient {
                 .build();
     }
 
-    public RestClient(String baseUrl, boolean followRedirect, Converter.Factory converterFactory, HttpLoggingInterceptor.Level level, @Nullable Interceptor... interceptors) {
+    public RestClient(String baseUrl,
+                      boolean followRedirect,
+                      Converter.Factory converterFactory,
+                      HttpLoggingInterceptor.Level level,
+                      @Nullable Interceptor... interceptors) {
         final OkHttpClient.Builder builder = new OkHttpClient.Builder()
                 .followRedirects(followRedirect)
                 .cookieJar(
@@ -97,6 +107,7 @@ public abstract class RestClient {
                 .build();
     }
 
+    @Nonnull
     public <T> T create(Class<T> serviceClass) {
         return retrofit.create(serviceClass);
     }

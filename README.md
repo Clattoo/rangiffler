@@ -1,487 +1,383 @@
-# Rangiffler
+# Project Description
 
-  Приветствую тебя, мой дорогой студент!
-Если ты это читаешь - то ты собираешься сделать первый шаг в написании диплома QA.GURU Advanced.
+* * *
 
-  Это один из двух вариантов дипломной работы - второй расположен [тут, называется Rococo](https://github.com/qa-guru/rococo)
-Проекты отличаются как по своей механике, так и технологиям (Rococo использует классический REST на frontend,
-тогда как Rangiffler использует GraphQL). Следует сказать, что Rangiffler может отказаться немного сложнее именно из-за GraphQL, но,
-в качестве компенсации за сложность, даст тебе больше интересного опыта.
-Выбор за тобой!
+### Добро пожаловать в удивительный мир **Rangiffler**!
 
-  Далее я опишу основные направления работы, но помни, что этот диплом - не шаблонная работа, а место
-для творчества - прояви себя!
+Сервис для путешествий, вдохновленный духом открытий и любовью к новым маршрутам.
 
-  Кстати, Rangiffler - произошло от названия северных оленей - Rangifer. Мы выбрали именно такое
-название для этого проекта - потому, что он про путешествия, а северный олень - рекордсмен по
-преодолеваемым расстояниям на суше. Путешествуй, be like Rangiffler! (это девиз этого проекта)
+Почему именно **Rangiffler**?
 
-# Что будет являться готовым дипломом?
+Все просто: в названии соединились слово **rangifer** - научное название северного оленя - и идея яркого travel-сервиса, в котором каждое путешествие превращается в историю.
 
-  Тут все просто, диплом глобально требует от тебя реализовать три вещи:
+- С **Rangiffler** можно сохранять свои поездки по всему миру и делиться фотографиями из каждой точки маршрута.
+- Каждая загруженная фотография становится частью вашей личной карты путешествий.
+- Шумные мегаполисы, уютные улочки, маленькие города и далекие уголки природы - у каждого места может остаться свой след в вашей истории.
+- А путешествовать можно не только в одиночку: добавляйте друзей и следите за их приключениями.
+- Вы сможете смотреть их фотографии, поддерживать новые поездки и отправлять запросы в друзья прямо внутри сервиса.
 
-- Реализовать бэкенд на микросервисах (Spring boot, но если вдруг есть желание использовать что-то другое - мы не против)
-- Реализовать полноценное покрытие тестами микросервисов и frontend (если будут какие-то
-  unit-тесты - это большой плюс!)
-- Красиво оформить репозиторий на гихабе, что бы любой, кто зайдет на твою страничку, смог понять,
-  как все запустить, как прогнать тесты. Удели внимание этому пункту. Если я не смогу все запустить по твоему README - диплом останется без проверки
+Кто знает - возможно, именно здесь вы найдете вдохновение для следующего маршрута или поделитесь собственными travel-находками!
 
+### **Но это еще не все!**
 
-# С чего начать?
+В Rangiffler есть и особая атмосфера - взгляд на путешествия с легкой долей фантазии и фирменного настроения проекта.
 
-Мы подготовили для тебя полностью рабочий frontend,  а так же минимально работающий сервис auth.
-Так как данный проект использует GraphQL, а frontend уже написан под конкретный API, то так же в проекте есть файл
-`query.graphqls` - он должен использовать бэкендом, куда будут прилетать все запросы с фронта (назовем его здесь и далее, условно, `rangiffler-gateway`).
-  Т.к. механика проекта сложнее, чем в Niffler и в Rococo, а именно, подразумевает хранение фоток, лайков, статистики, дружбы с другими юзерами и т.д.
-я добавил в проект некоторую абстрактную схему базы данных - `V1__schema_init.sql`. 
-  Обрати внимание, что он написан так, как будто весь бэкенд Rangiffler - один мнолитный сервис с мнолитной же базой данных. В то время как диплом подразумевает сикросервисную архитектуру,
-и каждый из сервисов будет использовать 1-2 таблицы из этого скрипта. Но, на первом этапе, вы можете создать "монолитную" базу как есть ээтим скриптом,
-и уже потом думать, как ее разбивать на сервисы.
+_**Rangifer**_ - это родовое название северного оленя.
 
+_**Rangiffler**_ - это уже больше, чем просто имя. Это образ сервиса, в котором путешествия, воспоминания и открытия собираются в одном месте.
 
-  Кроме того, у тебя есть и набор моков для [Wiremock](https://wiremock.org/docs/standalone/docker/) - благодаря этому, даже не приступая к написанию кода, ты сможешь посмотреть механику проекта Rangiffler.
-В этом наборе моков есть все query и mutations, которые тебе в конце концов, придется реализовать в своем бэкенде (и которые, конечно, описаны в `query.graphqls`).
-Важно понимать, что несмотря на наличие моков mutation запросов (например, удаление фото), никакого реального удаления не произойдет, и при обновлении страницы 
-Wiremock отдаст тот же набор фотографий, что и до удаления.
-  И самое главное - у тебя есть проект Niffler, который будет выступать образцом для подражания в разработке микросервисов.
-Тестовое покрытие niffler, которого мы с тобой добились на настоящий момент, однако, является достаточно слабым - учтите это при написании тестов на Rangiffler - это,
-все-таки, диплом для SDET / Senior QA Automation и падать в грязь лицом с десятком тестов на весь сервис
-точно не стоит. Итак, приступим!
+Так **Rangiffler** становится не просто приложением для хранения фотографий, а пространством для личных маршрутов, впечатлений и новых точек на карте.
 
-#### 1. Запусти auth:
+Мы хотим, чтобы сервис был удобным для всех, кто любит открывать мир, сохранять моменты и делиться ими с другими.
 
-```posh
-Dmitriis-MacBook-Pro rangiffler % bash localenv.sh
-Dmitriis-MacBook-Pro rangiffler-client % cd rangiffler-auth
-Dmitriis-MacBook-Pro rangiffler-client % gradle bootRun
-```
-
- Или запусти класс с методом main руками. Auth будет доступен на порту 9000
-
-#### 2. Обнови зависимости и запускай фронт:
-
-```posh
-Dmitriis-MacBook-Pro rangiffler % cd rangiffler-gql-client
-Dmitriis-MacBook-Pro rangiffler-client % npm i
-Dmitriis-MacBook-Pro rangiffler-client % npm run dev
-```
-
-  Фронт стартанет в твоем браузере на порту 3001: http://localhost:3001/
-
-#### 2. Запустите Wiremock, он заменит собо потенциальный сервис rangiffler-gateway, который только предстоит написать
-
-```posh
-docker pull wiremock/wiremock:2.35.0
-docker run --name rangiffler-mock -p 8080:8080 -v ./wiremock/rest:/home/wiremock -d wiremock/wiremock:2.35.0 --global-response-templating --enable-stub-cors
-```
-  Эти команды надо запускать в корне проекта, там же есть скрипт `wiremock.sh`, делающий ровно то же самое. Можно просто запустить его.
-
-  Wiremock стартанет на порту 8080: http://localhost:8080/ и будет готов отдавать тебе статические ответы на все GraphQL query/mutations, уходящие
-с фронта rangiffler. Кнопка "Войти" тоже работает, что логично, т.к. сервис auth у нас уже есть.
-Наш Wiremock понимает некоторые запросы с oauth token, при чем ему не важно - какой именно это токен.
-Поэтому, что бы смоделировать ситуация "я залогинился", то просто зайди в dev tools браузера,
-перейди в Application, там - в LocalStorage и добавь туда токен, для этого в консоли браузера выполни код:
-```javascript
-localStorage.setItem('id_token', 'faketoken')
-```
-- ключ id_token
-- значение - любая строка, например "faketoken"
-
-  После этого обнови страницу фронта и убедись, что вместо кнопки "Войти" ты попал на главную страницу Rangiffler.
-
-Кроме того, ты можешь сразу залогиниться через сервис auth.
-
-
-# Что дальше?
-
-#### 1. В первую очередь, необходимо подумать над сервисами - какие тебе понадобятся.
-
-  Например, можно предложить вот такую структуру сервисов:
-
-<img src="services.png" width="600">
-
-  ВАЖНО! Картинка - не догма, а лишь один из вариантов для примера. 
-Например, для хранения статистики можно отдельный сервис сделать.
-Взаимодействие между gateway и всеми остальными сервисами можно сделать с помощью
-REST, gRPC или SOAP. Я бы посоветовал отдать предпочтение gRPC.
-
-#### 2. Далее, необходимо реализовать простейшую монолитную реализацию сервиса rangiffler-gateway
-
-Ниже есть информация о важных деталях реализации. Тебе понадобятся, как минимум:
-- Настройка SecurityConfig по аналогии с niffler-gateway
-- Модели для описанных в graphql схеме типов (кроме типов Connection, подробности ниже)
-- Контроллеры для query и mutation. Посмотри схему и вайрмоковские моки
-- Сервисы, которые на первых порах могут и должны возвращаться просто замоканные данные в контроллеры (т.е. мы по сути пишем свой wiremock на спринге, для начала)
-
-Все важные подсказки ниже, в разделе "Особенности реализации backend"
-
-#### 3. Как только у вас появилось уже 2 сервиса, есть смысл подумать о докеризации
-
-  Чем раньше у ваc получится запустить в докере фронт и все бэкенды, тем проще будет дальше.
-На самом деле, докеризация не является строго обязательным требованием, но если вы хотите в будущем
-задеплоить свой сервис на прод, прикрутить CI/CD, без этого никак не обойдется.
-
-  Я советую использовать плагин jib - как в niffler, для бэкендов, и самописный dockerfile для фронта.
-Фронтенд использует React, докеризация там работает ровно так же, как и в Niffler.
-
-#### 4. Выбрать протоколо взаимодействия между сервисами
-
-  В поставляемом фронтенде используется [GraphQL](https://graphql.org/). А вот взаимодействие между микросервисами можно
-делать как угодно! REST, gRPC, SOAP. Делай проект я, однозначно взял бы gRPC - не писать руками кучу
-model-классов, получить перформанс и простое написание тестов. Стоит сказать, что здесь не
-понадобятся streaming rpc, и все ограничится простыми унарными запросами. Однако если вы хотите
-использовать REST или SOAP - мы не будем возражать.
-
-#### 5. Реализовать микросервисный бэкенд
-
-  Это место где, внезапно, СОВА НАРИСОВАНА!
-На самом деле, концептуально и технически каждый сервис будет похож на что-то из niffler, поэтому
-главное внимательность и аккуратность. Любые отхождения от niffler возможны - ты можешь захотеть
-использовать, например, NoSQL базы или по другому организовать конфигурацию / структуру проекта -
-никаких ограничений, лишь бы сервис выполнял свое прямое назначение
-
-##### Особенности реализации backend
-
-###### Connection-mипы данных для GraphQL, пагинация
-
-  В отличие от Niffler, в поставляемом файле `query.graphqls` есть несколько используемых типов `type` - которые не описаны в этом файле!
-Это типы `UserConnection` и `PhotoConnection`. Даже IDEA отобразит их красным: 
-
-<img src="IDEA-error.png" width="600">
-
-  **Однако, это не ошибка.** Дело в том, что типы с именем `{Typename}Connection` генерируются автоматически и представляют собой ни что иное,
-как реализацию пагинации для GraphQL. То есть все типы `{Typename}Connection` можно упрошенно считать "Коробочкой, в которой есть список {Typename}
-и механизмы навигации к следующей и предыдущей страницам". Поэтому, эти типы описывать в файле `query.graphqls` руками не нужно, обращать внимание
-на "красноту" в IDEA тоже не нужно. Почитать о том, что они действительно генерируются автоматически, [можно тут](https://docs.spring.io/spring-graphql/reference/request-execution.html#execution.pagination)
-
-  Как ты понял из вышесказанного пункта, Rangiffler действительно использует пагинацию для фоток и пользователей. Это значит, что вам надо концептуально понять, как решается две задачи:
-    - Что вернуть из контроллеров в качестве ответа с типом `{Typename}Connection` - с учетом что мы его не описываем руками и классы для него не создаем
-    - Как сделать запрос в БД с пагинацией, что бы было, что возвращать. Ответы будут ниже
-
-###### Pageble контроллеры (дата-фетчеры) для GraphQL
-
-  Пусть у нас есть тип User:
-```graphql
-type User {
-    id: ID!
-    username: String!
-}
-```
-  и есть query с пагинацией на запрос всех юзеров:
-```graphql
-type Query {
-  users(page:Int, size:Int, searchQuery:String): UserConnection
-}
-```
-  Тогда создадим java-класс **только для типа User**, не создавая для UserConnection:
-```java
-public record UserGql(UUID id, String username) {}
-```
-  И опишем контроллер, возвращающий UserConnection. С точки зрения Spring-graphql типы `{Typename}Connection` не что иное, как `Slice<Typename>`
-из пакета `org.springframework.data.domain`.
-Таким образом в нашем примере контроллер для query `users` вернет `Slice<UserGql>`:
-```java
-  @QueryMapping
-  public Slice<UserGql> users(@AuthenticationPrincipal Jwt principal,
-                              @Argument int page,
-                              @Argument int size,
-                              @Argument @Nullable String searchQuery) {
-  return userService.allUsers(
-          principal.getClaim("sub"),
-          PageRequest.of(page, size),
-          searchQuery
-  );
-}
-```
-  Здесь первый аргумент - это просто сессия (как и в Niffler), `int page, int size` - два обязательных аргумента пагинации, они прилетят с фронта.
-Третий аргумент `String searchQuery` - необязательный аргумент, который фронт отправляет при использовании поиска в таблицах.
-Обратите внимение на конструкцию `PageRequest.of(page, size)` - она создает объект `Pageable` - и именно используя его мы можем получить `Slice<UserEntity>`
-```java
-public interface UserRepository extends JpaRepository<UserEntity, UUID> {
-
-  @Query("select u from UserEntity u where u.username <> :username" +
-          " and (u.username like %:searchQuery% or u.firstname like %:searchQuery% or u.surname like %:searchQuery%)")
-  Slice<UserEntity> findByUsernameNotAndSearchQuery(@Param("username") String username,
-                                                    @Nonnull Pageable pageable,
-                                                    @Param("searchQuery") String searchQuery);
-}
-```
-  Тип `Slice` - это ровно то, что ожидает от вас получит фронт, вам лишь придется преобразовать его в `Slice<UserGql>`,
-для этого надо воспользоваться методом `map()`, имеющимся в классе `Slice`.
-Обратите внимание, что этот вариант метода требует обязательного `@Param("searchQuery") String searchQuery` - поэтому нужно
-реализовать и второй метод в репозитории, без searchQuery. А логика, какой из них вызвать, будет на уровне сервиса, в зависимости от того,
-придет в контроллер с фронта этот searchQuery или нет.
-
-  Почитать про пагинацию в JPA Repository, дополнительно, тут: https://www.baeldung.com/spring-data-jpa-pagination-sorting
-
-###### Pageble в JpaRepository
-
-  Вы, вероятно, заметили аннотацию `@Query` над методом в примере, содержащую JPQL запрос. Это не спроста.
-Дело в том, что единственный способ получить функционал пагинации - это доставать данные из БД **одним запросом**.
-
-  Это значит, что если нам нужны допустим фотографии юзера с пагинацией, мы не можем сделать так:
-```java
-UserEntity user = findById(id);
-return user.getPhotos();
-```
-  В этом коде _просто нет возможности использовать пагинацию._ Но что если нам нужно запросить фотографии юзера с пагинацией?
-
-```java
-  Slice<PhotoEntity> findByUser(@Nonnull UserEntity user,
-                                @Nonnull Pageable pageable);
-
-```
-  Вот так уже сработает - тут всего один запрос, и поэтому он работает с `Pageable`.
-
-  Я предлагаю вам свой вариант получения друзей и заявок на дружбу одним запросом:
-
-```java
-public interface UserRepository extends JpaRepository<UserEntity, UUID> {
-
-  Optional<UserEntity> findByUsername(@Nonnull String username);
-
-  Slice<UserEntity> findByUsernameNot(@Nonnull String username,
-                                      @Nonnull Pageable pageable);
-
-  @Query("select u from UserEntity u where u.username <> :username" +
-          " and (u.username like %:searchQuery% or u.firstname like %:searchQuery% or u.surname like %:searchQuery%)")
-  Slice<UserEntity> findByUsernameNotAndSearchQuery(@Param("username") String username,
-                                                    @Nonnull Pageable pageable,
-                                                    @Param("searchQuery") String searchQuery);
-
-  @Query("select u from UserEntity u join FriendshipEntity f on u = f.addressee" +
-          " where f.status = data.io.student.rangiffler.FriendshipStatus.ACCEPTED and f.requester = :requester")
-  Slice<UserEntity> findFriends(@Param("requester") UserEntity requester,
-                                @Nonnull Pageable pageable);
-
-  @Query("select u from UserEntity u join FriendshipEntity f on u = f.addressee" +
-          " where f.status = data.io.student.rangiffler.FriendshipStatus.ACCEPTED and f.requester = :requester" +
-          " and (u.username like %:searchQuery% or u.firstname like %:searchQuery% or u.surname like %:searchQuery%)")
-  Slice<UserEntity> findFriends(@Param("requester") UserEntity requester,
-                                @Nonnull Pageable pageable,
-                                @Param("searchQuery") String searchQuery);
-
-  @Query("select u from UserEntity u join FriendshipEntity f on u = f.addressee" +
-          " where f.status = data.io.student.rangiffler.FriendshipStatus.ACCEPTED and f.requester = :requester")
-  List<UserEntity> findFriends(@Param("requester") UserEntity requester);
-
-  @Query("select u from UserEntity u join FriendshipEntity f on u = f.addressee" +
-          " where f.status = data.io.student.rangiffler.FriendshipStatus.ACCEPTED and f.requester = :requester" +
-          " and (u.username like %:searchQuery% or u.firstname like %:searchQuery% or u.surname like %:searchQuery%)")
-  Slice<UserEntity> findFriends(@Param("requester") UserEntity requester,
-                                @Param("searchQuery") String searchQuery);
-
-  @Query("select u from UserEntity u join FriendshipEntity f on u = f.addressee" +
-          " where f.status = data.io.student.rangiffler.FriendshipStatus.PENDING and f.requester = :requester")
-  Slice<UserEntity> findOutcomeInvitations(@Param("requester") UserEntity requester,
-                                           @Nonnull Pageable pageable);
-
-  @Query("select u from UserEntity u join FriendshipEntity f on u = f.addressee" +
-          " where f.status = data.io.student.rangiffler.FriendshipStatus.PENDING and f.requester = :requester" +
-          " and (u.username like %:searchQuery% or u.firstname like %:searchQuery% or u.surname like %:searchQuery%)")
-  Slice<UserEntity> findOutcomeInvitations(@Param("requester") UserEntity requester,
-                                           @Nonnull Pageable pageable,
-                                           @Param("searchQuery") String searchQuery);
-
-  @Query("select u from UserEntity u join FriendshipEntity f on u = f.addressee" +
-          " where f.status = data.io.student.rangiffler.FriendshipStatus.PENDING and f.requester = :requester")
-  List<UserEntity> findOutcomeInvitations(@Param("requester") UserEntity requester);
-
-  @Query("select u from UserEntity u join FriendshipEntity f on u = f.addressee" +
-          " where f.status = data.io.student.rangiffler.FriendshipStatus.PENDING and f.requester = :requester" +
-          " and (u.username like %:searchQuery% or u.firstname like %:searchQuery% or u.surname like %:searchQuery%)")
-  List<UserEntity> findOutcomeInvitations(@Param("requester") UserEntity requester,
-                                          @Param("searchQuery") String searchQuery);
-
-  @Query("select u from UserEntity u join FriendshipEntity f on u = f.requester" +
-          " where f.status = data.io.student.rangiffler.FriendshipStatus.PENDING and f.addressee = :addressee")
-  Slice<UserEntity> findIncomeInvitations(@Param("addressee") UserEntity addressee,
-                                          @Nonnull Pageable pageable);
-
-  @Query("select u from UserEntity u join FriendshipEntity f on u = f.requester" +
-          " where f.status = data.io.student.rangiffler.FriendshipStatus.PENDING and f.addressee = :addressee" +
-          " and (u.username like %:searchQuery% or u.firstname like %:searchQuery% or u.surname like %:searchQuery%)")
-  Slice<UserEntity> findIncomeInvitations(@Param("addressee") UserEntity addressee,
-                                          @Nonnull Pageable pageable,
-                                          @Param("searchQuery") String searchQuery);
-
-  @Query("select u from UserEntity u join FriendshipEntity f on u = f.requester" +
-          " where f.status = data.io.student.rangiffler.FriendshipStatus.PENDING and f.addressee = :addressee")
-  List<UserEntity> findIncomeInvitations(@Param("addressee") UserEntity addressee);
-
-  @Query("select u from UserEntity u join FriendshipEntity f on u = f.requester" +
-          " where f.status = data.io.student.rangiffler.FriendshipStatus.PENDING and f.addressee = :addressee" +
-          " and (u.username like %:searchQuery% or u.firstname like %:searchQuery% or u.surname like %:searchQuery%)")
-  List<UserEntity> findIncomeInvitations(@Param("addressee") UserEntity addressee,
-                                         @Param("searchQuery") String searchQuery);
-
-}
-```
-  Обратите внимание, что вместо поля pending, здесь используется enum с двумя статусами `FriendshipStatus.PENDING`/`FriendshipStatus.ACCEPTED`.
-
-###### EntityProjection в JpaRepository  
-
-  В GQL схеме есть поле `isOwner: Boolean!` для того, что бы фотографии могли размечаться на свои / не свои. В идеале, делать это на уровне SQL (JPQL) запроса прямо в репозитории, для этого надо ввести промежуточный слой - интерфейс или класс, реализующий паттерн EntityProjection:
-```java
-
-public interface PhotoRepository extends JpaRepository<PhotoEntity, UUID> {
-
-  interface FeedPhotoView {
-    UUID getId();
-
-    byte[] getPhoto();
-
-    CountryEntity getCountry();
-
-    String getDescription();
-
-    java.util.Date getCreatedDate();
-
-    boolean isOwner();
-  }
-
-  // только "свои" фото, если параметр user - текущий пользователь
-  @Nonnull
-  Slice<PhotoEntity> findByUserOrderByCreatedDateDesc(@Nonnull UserEntity user,
-                                                      @Nonnull Pageable pageable);
-
-  //  "свои" и "чужие" фото, если в листе List<UserEntity> users есть текущий пользователь и его друзья. В результате будут объекты интерфеса FeedPhotoView с правильным признаком isOwner
-  @Nonnull
-  @Query("select p.id as id, p.photo as photo, p.country as country, p.description as description, p.createdDate as createdDate, " +
-      "case when p.user.username = :username then true else false end as isOwner " +
-      "from PhotoEntity p where p.user in :users order by p.createdDate desc")
-  Slice<FeedPhotoView> findFeedPhotos(@Param("users") @Nonnull List<UserEntity> users,
-                                      @Param("username") @Nonnull String username,
-                                      @Nonnull Pageable pageable);
-}
-  
-  ```
-
-###### Передача информации о пагинации по gRPC (для примера) между сервисами, возврат `Slice` из сервисов
-
-  Тут все просто. Вам с фронта приходят `int page, int size` + не забыть про третий опциональный парметр - `searchQuery`. 
-Тогда, к примеру, gRPC сообщение в сервис с пользователями будет таким:
-```protobuf
-message UsersRequest {
-  string searchQuery = 1;
-  int32 page = 2;
-  int32 size = 3;
-}
-
-message UsersResponse {
-  repeated User users = 1;
-  boolean hasNext = 2;
-}
-```
-  Тогда мы сможем вернуть на фронт созданный руками Slice
-```java
-            List<UserGql> userGqlList = response.getUsersList()
-                    .stream()
-                    .map(UserGql::fromGrpcMessage)
-                    .toList();
-            return new SliceImpl<>(userGqlList, PageRequest.of(page, size), response.hasNext());
-```
-
-  Здесь объект `PageRequest.of(page, size)` - это изначальные параметры int page, int size, а `response.hasNext()` - получаем
-в самом микросервисе из объекта Slice, который вернет JpaRepository.
-
-###### Security config
-
-   Для локального тестирования вы можете открыть доступ к antMatcher("/graphiql/**"):
-```java
-    @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        corsCustomizer.corsCustomizer(http);
-
-        http.authorizeHttpRequests(customizer ->
-                customizer.requestMatchers(antMatcher("/graphiql/**"))
-                        .permitAll()
-                        .anyRequest()
-                        .authenticated()
-        ).oauth2ResourceServer((oauth2) -> oauth2.jwt(Customizer.withDefaults()));
-        return http.build();
-    }
-```
-
-###### GraphQL контроллеры совместно с record
-
-   Несмотря на то, что record - immutable тип без сеттеров, последние версии Spring-graphql корректно позволяют "наполнять" его данными с помощью
-`@SchemaMapping` Такис образом если клиент запрашивает:
-```json
-     query user {
-     user {
-       id
-       username
-       friends(page: 0, size: 10) {
-         edges {
-           node {
-             id
-             username
-           }
-         }
-         pageInfo {
-           hasPreviousPage
-           hasNextPage
-         }
-       }
-     }
-   }
-```
-  То бэкенд соберет ему ответ вот так: 
-```java
-  @QueryMapping
-  public UserGql user(@AuthenticationPrincipal Jwt principal) {
-    return userService.currentUser(principal.getClaim("sub")); // Здесь будет null в полe friends
-  }
-  
-    @SchemaMapping(typeName = "User", field = "friends") // будет вызван автоматически, т.к. в запросе фронт попросил friends
-    public Slice<UserGql> friends(UserGql user, @Argument int page, @Argument int size, @Argument @Nullable String searchQuery) {
-      // получит на вход UserGql user и добавит внутрь него Slice<UserGql> с друзьями
-      return userService.friends(
-              user.username(),
-              PageRequest.of(page, size),
-              searchQuery
-      );
-    }
-}
-```
-  Таким образом, ни при каких обстоятельствах, вызывать явно в своем коде методы, аннотированные как `@SchemaMapping` - не нужно!
-
-###### Контроль доступа:
-
-  Логика проекта подразумевает массу операций, таких как удаление фото, простановка лайков, рекдактирование и так далее.
-В общем случае, с фронта уходит ID изменяемого объекта. Поэтому особое внимание необходимо уделить контролю доступа к объекту - не пытается 
-ли пользователь отредактировать чужое фото, или поставить второй лайк под фото, которое уже лайкнул ранее.
-
-#### 6. Подготовить структуру тестового "фреймворка", подумать о том какие прекондишены и как вы будете создавать
-
-Здесь однозначно понадобится возможность API-логина и работы со всеми возможными preconditions проекта - фотками,
-пользователями и т.д. Например, было бы хорошо иметь тесты примерно такого вида:
-```java
-@Test
-@DisplayName("...")
-@Tag("...")
-@ApiLogin(user = @User(photos = @Photo(country = RUSSIA)))
-void exampleTest(UserGql createdUser) { ... }
-
-@Test
-@DisplayName("...")
-@Tag("...")
-@ApiLogin(user = @TestUser(photos = @Photo(country = INDIA), partners = {
-        @Partner(status = FRIEND, photos = @Photo(country = CANADA, imageClasspath = "cat.jpeg")),
-        @Partner(status = INCOME_INVITATION, photos = @Photo(country = CANADA, imageClasspath = "dog.jpeg")),
-        @Partner(status = OUTCOME_INVITATION, photos = @Photo(country = AUSTRALIA, imageClasspath = "fish.jpeg"))}))
-void exampleTest2(UserGql createdUser) { ... }
-```
-
-#### 7. Реализовать достаточное, на твой взгляд, покрытие e-2-e тестами
-
-  На наш взгляд, только основны позитивных сценариев тут не менее трех десятков.
-А если не забыть про API-тесты (будь то REST или gRPC), то наберется еще столько же.
-
-#### 8. Оформить все красиво!
-
-  Да, тут еще раз намекну про важность ридми, важность нарисовать топологию (схему) твоих сервисов, важность скриншотиков и прочих красот.
-Очень важно думать о том, что если чего-то не будет описано в README, то и проверить я это что-то не смогу.
+С **Rangiffler** каждый может почувствовать себя настоящим исследователем мира! ✨
 
 <img src="rangiffler.png" width="800">
+
+# Оглавление
+- [Используемые технологии](#используемые_технологии)
+- [Архитектура приложения](#архитектура_приложения)
+- [Список портов приложения](#список_портов_приложения)
+- [Минимальные предусловия для работы с проектом Rangiffler](#минимальные_предусловия_для_работы_с_проектом_rangiffler)
+- [Запуск приложения локально в IDE](#запуск_приложения_в_ide)
+- [Запуск приложения в Docker](#запуск_приложения_в_docker)
+- [Запуск локального тестового окружения 'Selenoid / Allure-docker-server' в Docker](#запуск_тестов_локально)
+- [Создание своего Docker Repository для форка Rangiffler и сборка своих docker-контейнеров](#создание_своего_docker_repository_для_форка_Rangiffler_и_сборка_своих_docker_контейнеров)
+- [Пример тестового отчета](#пример_тестового_отчета)
+
+<a name="используемые_технологии"></a>
+# Используемые технологии
+
+- [Spring Authorization Server](https://spring.io/projects/spring-authorization-server)
+- [Spring OAuth 2.0 Resource Server](https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/index.html)
+- [Spring Data JPA](https://spring.io/projects/spring-data-jpa)
+- [Spring Web](https://docs.spring.io/spring-framework/docs/current/reference/html/web.html#spring-web)
+- [Spring Actuator](https://docs.spring.io/spring-boot/docs/current/reference/html/actuator.html)
+- [Spring gRPC](https://yidongnan.github.io/grpc-spring-boot-starter/en/server/getting-started.html)
+- [RabbitMq](https://www.rabbitmq.com/)
+- [Docker](https://www.docker.com/resources/what-container/)
+- [Docker-compose](https://docs.docker.com/compose/)
+- [MySQL](https://www.mysql.com/)
+- [React](https://ru.reactjs.org/docs/getting-started.html)
+- [JUnit 5 (Extensions, Resolvers, etc)](https://junit.org/junit5/docs/current/user-guide/)
+- [Allure](https://docs.qameta.io/allure/)
+- [Selenide](https://selenide.org/)
+- [Java 21](https://www.oracle.com/java/technologies/downloads/#java21)
+- [Gradle 9.1.0](https://docs.gradle.org/9.1.0/release-notes.html)
+- И многое другое!
+
+<a name="архитектура_приложения"></a>
+# Архитектура приложения
+
+Приложение Rangiffler построено на основе микросервисной архитектуры, среди звеньев которой можно выделить:
+1. **AUTH** - аутентификация и авторизация (*backend*).
+2. **GATEWAY** - связывание (прокси) клиента с необходимыми микросервисами (*backend*).
+3. **USERDATA** - информация о пользователе: как личные данные, так и список друзей (*backend*).
+4. **GEO** - данные о странах мира (*backend*).
+5. **PHOTO** - сведения о фотографиях пользователей (*backend*).
+6. **FRONTEND** - интерфейс приложения, с которым взаимодействует пользователь (*frontend*).
+
+![Архитектура приложения](images/architecture.png)
+
+<a name="список_портов_приложения"></a>
+# Список портов приложения
+
+|    Сервис    |            Порт             |
+|:------------:|:---------------------------:|
+|     AUTH     |        9000 (server)        |
+|   GATEWAY    |        8080 (server)        |
+|   USERDATA   | 8095 (server), 8096 (grpc)  |
+|     GEO      | 8091 (server), 8092 (grpc)  |
+|    PHOTO     | 8093 (server), 8094 (grpc)  |
+|   FRONTEND   |         80 (server)         |
+|  ZOOKEEPER   |        2181 (server)        |
+|    KAFKA     |        9092 (server)        |
+
+
+<a name="минимальные_предусловия_для_работы_с_проектом_rangiffler"></a>
+# Минимальные предусловия для работы с проектом Rangiffler
+
+#### 0. Если у вас ОС Windows
+
+Во-первых, и в-главных, необходимо использовать [bash terminal](https://www.geeksforgeeks.org/working-on-git-bash/), а
+не powershell.
+[Полезное и короткое видео о git bash](https://www.youtube.com/watch?v=zM9Mb-otqww)
+Обязательно добавьте bash терминал в [качестве терминала в вашей IDE (IDEA, PyCharm)](https://stackoverflow.com/questions/20573213/embed-git-bash-in-pycharm-as-external-tool-and-work-with-it-in-pycharm-window-w)
+Во-вторых, если у вас что-то не работает - пишите в TG чат группы - будем вместе дополнять README, т.к. изначально
+проект разработан под nix
+
+#### 1. Установить docker (Если не установлен)
+
+Мы будем использовать docker для БД (MySQL), кроме того, будем запускать микросервисы в едином docker network при
+помощи docker-compose
+
+[Установка на Windows](https://docs.docker.com/desktop/install/windows-install/)
+
+[Установка на Mac](https://docs.docker.com/desktop/install/mac-install/) (Для ARM и Intel разные пакеты)
+
+[Установка на Linux](https://docs.docker.com/desktop/install/linux-install/)
+
+После установки и запуска docker daemon необходимо убедиться в работе команд docker, например `docker -v`:
+
+```posh
+User-MacBook-Pro ~ % docker -v
+Docker version 28.3.2, build 578ccf607d
+```
+
+#### 2. Спуллить контейнер mysql:8.4.7, zookeeper и kafka версии 7.3.2
+
+```posh
+docker pull mysql:8.4.7
+docker pull confluentinc/cp-zookeeper:7.3.2
+docker pull confluentinc/cp-kafka:7.3.2
+```
+
+После `pull` вы увидите спуленный image командой `docker images`
+
+```posh
+mashlemin@MacBook-Air-Maxim rangiffler-master % docker images            
+REPOSITORY                 TAG              IMAGE ID       CREATED         SIZE
+mysql                      8.4.7            0426ec38c7a1   3 months ago    1.08GB
+confluentinc/cp-kafka      7.3.2            724faab73e5a   3 years ago      1.32GB
+confluentinc/cp-zookeeper  7.3.2            5971e800825c   3 years ago      1.32GB
+
+```
+
+#### 3. Создать volume для сохранения данных из БД в docker на вашем компьютере
+
+```posh
+docker volume create rangiffler
+```
+
+#### 4. Запустить БД, zookeeper и kafka 3-мя последовательными командами:
+
+Запустив скрипт (Для Windows необходимо использовать bash terminal: gitbash, cygwin или wsl)
+
+```posh
+User-MacBook-Pro  rangiffler-master % bash localenv.sh
+```
+
+Или выполнив последовательно команды, для *nix:
+
+```posh
+docker run --name rangiffler-all-db -p 3306:3306 -e MYSQL_ROOT_PASSWORD=secret -v rangiffler:/var/lib/mysql -d mysql:8.4.7
+
+docker run --name=zookeeper -e ZOOKEEPER_CLIENT_PORT=2181 -p 2181:2181 -d confluentinc/cp-zookeeper:7.3.2
+
+docker run --name=kafka -e KAFKA_BROKER_ID=1 \
+-e KAFKA_ZOOKEEPER_CONNECT=$(docker inspect zookeeper --format='{{ .NetworkSettings.Networks.bridge.IPAddress }}'):2181 \
+-e KAFKA_ADVERTISED_LISTENERS=PLAINTEXT://localhost:9092 \
+-e KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR=1 \
+-e KAFKA_TRANSACTION_STATE_LOG_MIN_ISR=1 \
+-e KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR=1 \
+-p 9092:9092 -d confluentinc/cp-kafka:7.3.2
+```
+
+Для Windows (Необходимо использовать bash terminal: gitbash, cygwin или wsl):
+
+```posh
+docker run --name rangiffler-all-db -p 3306:3306 -e MYSQL_ROOT_PASSWORD=secret -v rangiffler:/var/lib/mysql -d mysql:8.4.7
+
+docker run --name=zookeeper -e ZOOKEEPER_CLIENT_PORT=2181 -p 2181:2181 -d confluentinc/cp-zookeeper:7.3.2
+
+docker run --name=kafka -e KAFKA_BROKER_ID=1 -e KAFKA_ZOOKEEPER_CONNECT=$(docker inspect zookeeper --format="{{ .NetworkSettings.IPAddress }}"):2181 -e KAFKA_ADVERTISED_LISTENERS=PLAINTEXT://localhost:9092 -e KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR=1 -e KAFKA_TRANSACTION_STATE_LOG_MIN_ISR=1 -e KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR=1 -p 9092:9092 -d confluentinc/cp-kafka:7.3.2
+```
+
+[Про IP zookeeper](https://github.com/confluentinc/cp-docker-images/issues/801#issuecomment-692085103)
+
+Если вы используете Windows и контейнер с БД не стартует с ошибкой в логе:
+
+```
+server started
+/usr/local/bin/docker-entrypoint.sh: running /docker-entrypoint-initdb.d/init-database.sh
+/usr/local/bin/docker-entrypoint.sh: /docker-entrypoint-initdb.d/init-database.sh: /bin/bash^M: bad interpreter: No such file or directory
+```
+
+То необходимо выполнить следующие команды в каталоге /mysql/script :
+
+```
+sed -i -e 's/\r$//' init-database.sh
+chmod +x init-database.sh
+```
+
+#### 5. Установить Java версии 21. Это необходимо, т.к. проект использует синтаксис Java 21
+
+Версию установленной Java необходимо проверить командой `java -version`
+
+```posh
+User-MacBook-Pro ~ % java -version
+openjdk version "21.0.1" 2023-10-17 LTS
+OpenJDK Runtime Environment Temurin-21.0.1+12 (build 21.0.1+12-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.1+12 (build 21.0.1+12-LTS, mixed mode)
+```
+
+Если у вас несколько версий Java одновременно - то хотя бы одна из них должна быть 21
+Если java не установлена вовсе, то рекомендую установить OpenJDK (например,
+из https://adoptium.net/en-GB/temurin/releases/)
+
+#### 6. Установить пакетый менеджер для сборки front-end npm
+
+[Инструкция](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm).
+Рекомендованная версия Node.js - 22.6.0
+
+<a name="запуск_приложения_в_ide"></a>
+# Запуск приложения локально в IDE
+
+#### 1. Перейти в каталог rangiffler-gql-client
+
+```posh
+$ cd rangiffler-gql-client
+```
+
+#### 2. Запустить фронтенд (сначала обновить зависимости)
+
+```posh
+$ npm i
+$ npm run dev
+```
+
+Фронт стартанет в твоем браузере на порту 3001: http://127.0.0.1:3001/
+
+Обрати внимание: надо использовать именно 127.0.0.1, а не localhost, но даже если ты по ошибке перейдешь на localhost, front автоматически тебя перенаправит.
+
+#### 3. Прописать run конфигурацию для всех сервисов rangiffler-* - Active profiles local
+
+Для этого зайти в меню Run -> Edit Configurations -> выбрать main класс -> указать Active profiles: local
+[Инструкция](https://stackoverflow.com/questions/39738901/how-do-i-activate-a-spring-boot-profile-when-running-from-intellij).
+
+#### 4. Запустить сервис Rangiffler-auth c помощью gradle или командой Run в IDE:
+
+- Запустить сервис auth
+
+```posh
+$ cd rangiffler-auth
+$ gradle bootRun --args='--spring.profiles.active=local'
+```
+
+Или просто перейдя к main-классу приложения RangifflerAuthApplication выбрать run в IDEA (предварительно удостовериться что
+выполнен предыдущий пункт)
+
+#### 5. Запустить в любой последовательности другие сервисы: rangiffler-geo, rangiffler-gateway, rangiffler-photo, rangiffler-userdata
+
+<a name="запуск_приложения_в_docker"></a>
+# Запуск приложения в Docker:
+
+#### 1. Создать бесплатную учетную запись на https://hub.docker.com/ (если отсутствует)
+
+#### 2. Создать в настройках своей учетной записи access_token
+
+[Инструкция](https://docs.docker.com/docker-hub/access-tokens/).
+
+#### 3. Выполнить docker login с созданным access_token (в инструкции это описано)
+
+#### 4. Прописать в etc/hosts элиас для Docker-имени
+
+#### - frontend:  127.0.0.1 frontend.rangiffler.dc,
+#### - auth:      127.0.0.1 auth.rangiffler.dc
+#### - gateway:   127.0.0.1 gateway.rangiffler.dc
+
+```posh
+##
+# Host Database
+#
+# localhost is used to configure the loopback interface
+# when the system is booting.  Do not change this entry.
+##
+127.0.0.1       localhost
+127.0.0.1       frontend.rangiffler.dc
+127.0.0.1       auth.rangiffler.dc
+127.0.0.1       gateway.rangiffler.dc
+```
+
+#### 5. Перейти в корневой каталог проекта
+
+```posh
+$ cd rangiffler
+```
+
+#### 6. Запустить все сервисы
+
+```posh
+$ bash docker-compose-dev.sh
+```
+Текущая версия `docker-compose-dev.sh` **удалит все запущенные Docker контейнеры в системе**, поэтому если у вас есть созданные контейнеры для других проектов - отредактируйте строку `docker rm $(docker ps -a -q)`, чтобы включить в grep только те контейнеры, что непосредственно относятся к rangiffler.
+
+Rangiffler при запуске в докере будет работать для вас по адресу http://frontend.rangiffler.dc:80, этот порт НЕ НУЖНО указывать в браузере, таким образом переходить напрямую по ссылке http://frontend.rangiffler.dc
+
+GraphiQL интерфейс сервиса rangiffler-gateway доступен по адресу: http://gateway.rangiffler.dc:8080/graphiql (в РФ работает с VPN)
+
+<a name="запуск_Selenoid_Allure_локально"></a>
+# Запуск локального тестового окружения 'Selenoid / Allure-docker-server' в Docker:
+```sh
+  bash docker-compose-tests-local-env.sh # MacOs
+```
+UI будет доступен по ссылке
+- Selenoid UI http://127.0.0.1:9091/#/
+- Allure UI http://127.0.0.1:5252/
+
+<a name="создание_своего_docker_repository_для_форка_Rangiffler_и_сборка_своих_docker_контейнеров"></a>
+## Создание своего Docker Repository для форка Rangiffler и сборка своих docker-контейнеров
+
+#### 1. Войти в свою учетную запись на https://hub.docker.com/ и последовательно создать публичные репозитории
+
+- rangiffler-gql-client-docker
+- rangiffler-userdata-docker
+- rangiffler-photo-docker
+- rangiffler-gateway-docker
+- rangiffler-geo-docker
+- rangiffler-auth-docker
+
+Допустим, что ваш username на https://hub.docker.com - *foobazz*
+
+#### 2. заменить в файле docker.properties (в корне проекта) IMAGE_PREFIX=7423848291787895 на IMAGE_PREFIX=foobazz
+
+- где foobazz - ваш юзернэйм на https://hub.docker.com/
+
+#### 3. заменить в файле build.gradle (в корне проекта) dockerHubName = "7423848291787895" на dockerHubName = "foobazz"
+
+- где foobazz - ваш юзернэйм на https://hub.docker.com/
+
+#### 4. Перейти в корневой каталог проекта
+
+```posh
+$ cd rangiffler
+```
+
+#### 5. Собрать все images, запушить и запустить rangiffler одной командой:
+
+```posh
+$ bash docker-compose-dev.sh push
+```
+
+# Запуск e2e тестов в Docker network изолированно Rangiffler в докере:
+
+#### 1. Перейти в корневой каталог проекта
+
+```posh
+$ cd rangiffler
+```
+
+#### 2. Запустить все сервисы и тесты:
+
+```posh
+$ bash docker-compose-e2e.sh
+```
+
+#### 3. Selenoid UI доступен по адресу: http://127.0.0.1:9091/
+
+#### 4. Allure UI доступен по адресу: http://127.0.0.1:5252/
+
+#### 5. Allure report доступен по адресу: http://127.0.0.1:5252/allure-docker-service-ui/projects/rangiffler-clatto/reports/latest/index.html
+
+<a name="пример_тестового_отчета"></a>
+# Пример тестового отчета
+
+<img src="images/allure_report_1.png" width="800">
+
+<img src="images/allure_report_2.png" width="800">
+
+<img src="images/allure_report_3.png" width="800">
+
+<img src="images/allure_report_4.png" width="800">
+
+<img src="images/allure_report_5.png" width="800">

@@ -61,7 +61,9 @@ services:
 
 networks:
   rangiffler-network:
-    driver: bridge
+    external: true
+    name: rangiffler-network
 
 volumes:
   allure-results:
+    external: true

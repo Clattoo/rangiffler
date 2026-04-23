@@ -30,6 +30,8 @@ dependencies {
     compileOnly "org.projectlombok:lombok:${project.ext.lombokVersion}"
 
     implementation "org.springframework.kafka:spring-kafka:${project.ext.springKafkaVersion}"
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
 }
 
 jib {
@@ -67,4 +69,8 @@ tasks.register('printVersion') {
     doLast {
         println project.version
     }
+}
+
+test {
+    useJUnitPlatform()
 }

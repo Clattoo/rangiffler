@@ -11,7 +11,7 @@ import java.nio.file.Path;
 import java.util.UUID;
 
 public class AllureBackendLogsExtension implements SuiteExtension {
-    public static final String caseName = "Niffler backend logs";
+    public static final String caseName = "Rangiffler backend logs";
 
     @SneakyThrows
     @Override
@@ -21,11 +21,11 @@ public class AllureBackendLogsExtension implements SuiteExtension {
         allureLifecycle.scheduleTestCase(new TestResult().setUuid(caseId).setName(caseName));
         allureLifecycle.startTestCase(caseId);
 
-        addAttachmentForService(allureLifecycle, "niffler-auth");
-        addAttachmentForService(allureLifecycle, "niffler-currency");
-        addAttachmentForService(allureLifecycle, "niffler-gateway");
-        addAttachmentForService(allureLifecycle, "niffler-spend");
-        addAttachmentForService(allureLifecycle, "niffler-userdata");
+        addAttachmentForService(allureLifecycle, "rangiffler-auth");
+        addAttachmentForService(allureLifecycle, "rangiffler-geo");
+        addAttachmentForService(allureLifecycle, "rangiffler-gateway");
+        addAttachmentForService(allureLifecycle, "rangiffler-photo");
+        addAttachmentForService(allureLifecycle, "rangiffler-userdata");
 
         allureLifecycle.stopTestCase(caseId);
         allureLifecycle.writeTestCase(caseId);
