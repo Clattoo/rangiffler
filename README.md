@@ -54,7 +54,7 @@ _**Rangiffler**_ - это уже больше, чем просто имя. Эт�
 - [Spring Web](https://docs.spring.io/spring-framework/docs/current/reference/html/web.html#spring-web)
 - [Spring Actuator](https://docs.spring.io/spring-boot/docs/current/reference/html/actuator.html)
 - [Spring gRPC](https://yidongnan.github.io/grpc-spring-boot-starter/en/server/getting-started.html)
-- [RabbitMq](https://www.rabbitmq.com/)
+- [Apache Kafka](https://developer.confluent.io/quickstart/kafka-docker/)
 - [Docker](https://www.docker.com/resources/what-container/)
 - [Docker-compose](https://docs.docker.com/compose/)
 - [MySQL](https://www.mysql.com/)
